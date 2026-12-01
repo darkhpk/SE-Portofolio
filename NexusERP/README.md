@@ -40,9 +40,37 @@ separate frontend and backend applications.
 
 ## Development Status
 
-Phase 1: Requirements and system architecture.
+Current version: v0.1.0
 
-This project is currently under active development.
+### Implemented
+
+- FastAPI backend application.
+- React and TypeScript frontend.
+- Environment-based configuration.
+- Versioned REST API.
+- Application health endpoint.
+- Frontend system status dashboard.
+- PostgreSQL and Redis containers.
+- Docker Compose development environment.
+- Automated API tests.
+
+### Getting Started
+
+1. Install Docker Desktop.
+2. Copy `.env.example` to `.env`.
+3. Run `docker compose up -d --build`.
+4. Open http://localhost:5173.
+
+### API Documentation
+
+- Swagger: http://localhost:8000/docs
+- ReDoc: http://localhost:8000/redoc
+
+### Next Milestone
+
+Database infrastructure, SQLAlchemy models,
+Alembic migrations and database readiness checks.
+
 
 ## Disclaimer
 

@@ -1,0 +1,163 @@
+.application {
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px 40px;
+
+    background: #111c30;
+    border-bottom: 1px solid #263449;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 22px;
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+.version {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 24px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #38bdf8;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    margin-bottom: 35px;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.status-card,
+.details {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.status-card svg {
+    color: #38bdf8;
+}
+
+.status-card h2 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.status {
+    font-size: 23px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.healthy {
+    color: #4ade80;
+}
+
+.neutral {
+    color: #fbbf24;
+}
+
+.details {
+    margin-top: 25px;
+}
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.details-header h2 {
+    font-size: 18px;
+}
+
+button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+
+    color: #e2e8f0;
+    background: #334155;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #475569;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+pre {
+    padding: 20px;
+    border-radius: 8px;
+
+    background: #0f172a;
+    color: #7dd3fc;
+
+    overflow-x: auto;
+    line-height: 1.7;
+}
+
+.error {
+    color: #f87171;
+}
+
+footer {
+    margin-top: 40px;
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}

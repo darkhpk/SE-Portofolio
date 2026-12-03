@@ -7,6 +7,8 @@ import {
   RefreshCw
 } from 'lucide-react'
 
+import InfrastructureStatus from "./components/InfrastructureStatus"
+
 import { getHealth } from "./api/health"
 
 import './App.css'
@@ -35,7 +37,7 @@ function App() {
           <span>NexusERP</span>
         </div>
         <span className="version">
-          v{data?.version ?? '0.1.0'}
+          v{data?.version ?? '0.1.1'}
         </span>
       </header>
 
@@ -101,6 +103,7 @@ function App() {
             </pre>
           )}
         </section>
+        <InfrastructureStatus />
         
         <footer>
           NexusERP · Software Engineering Portfolio

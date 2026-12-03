@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nexuserp-backend"
-version = "0.1.0"
+version = "0.1.1"
 description = "NexusERP backend application"
 requires-python = ">= 3.12"
 
@@ -12,7 +12,7 @@ dependencies = [
     "fastapi>=0.115,<1.0",
     "uvicorn[standard]>=0.34,<1.0",
     "pydantic-settings>=2.7,<3.0",
-    "sqlalchemy>=2.0,<3.0",
+    "sqlalchemy[asyncio]>=2.1.0,<3.0",
     "psycopg[binary]>=3.2,<4.0",
     "alembic>=1.14,<2.0",
     "redis>=5.2,<8.0"
@@ -22,6 +22,7 @@ dependencies = [
 dev = [
     "pytest>=8.3,<10.0",
     "pytest-cov>=6.0,<8.0",
+    "pytest-asyncio>=0.25,<2.0",
     "httpx2>=2.0,<3.0",
     "ruff>=0.9,<1.0"
 ]
@@ -32,6 +33,12 @@ include = ["app*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+markers = [
+    "integration: tests requiring external infrastructure"
+]
 
 [tool.ruff]
 line-length = 88

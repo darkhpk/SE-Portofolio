@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_router
 from app.core.config import settings
+from app.core.lifespan import lifespan
 
 
 def create_app() -> FastAPI:
@@ -11,6 +12,7 @@ def create_app() -> FastAPI:
         version=settings.app_version,
         description=("Multi-tenant enterprise resource planning platform."),
         debug=settings.debug,
+        lifespan=lifespan,
     )
 
     application.add_middleware(

@@ -1,4 +1,4 @@
-import uuid
+import uuid, sys, asyncio
 from collections.abc import AsyncIterator
 
 import pytest
@@ -12,8 +12,7 @@ from sqlalchemy.pool import NullPool
 from app.core.cache import CacheService
 from app.core.config import settings
 
-
-@pytest_asyncio.fixture
+@pytest.fixture(scope="session")
 async def db_session() -> AsyncIterator[AsyncSession]:
     if not settings.test_database_url:
         pytest.fail("TEST_DATABASE_URL is not configured.")

@@ -40,7 +40,7 @@ separate frontend and backend applications.
 
 ## Development Status
 
-Current version: v0.1.0
+Current version: v0.1.1
 
 ### Implemented
 
@@ -54,23 +54,48 @@ Current version: v0.1.0
 - Docker Compose development environment.
 - Automated API tests.
 
-### Getting Started
+### Database Infrastructure
+
+- Asynchronous PostgreSQL connectivity.
+- SQLAlchemy connection pooling.
+- Request-scoped database sessions.
+- Reusable UUID and timestamp models.
+- Alembic database migrations.
+- Dedicated Docker migration service.
+- Asynchronous Redis connectivity.
+- Reusable cache service.
+- Application lifecycle management.
+- Infrastructure readiness monitoring.
+- Database and Redis integration tests.
+
+
+## Getting Started
 
 1. Install Docker Desktop.
 2. Copy `.env.example` to `.env`.
 3. Run `docker compose up -d --build`.
 4. Open http://localhost:5173.
 
+### Database Migrations
+
+Run from the backend directory:
+
+    python -m alembic upgrade head
+
 ### API Documentation
 
 - Swagger: http://localhost:8000/docs
 - ReDoc: http://localhost:8000/redoc
 
+### Infrastructure Endpoints
+
+- GET /api/v1/health
+- GET /api/v1/health/ready
+
 ### Next Milestone
 
-Database infrastructure, SQLAlchemy models,
-Alembic migrations and database readiness checks.
-
+User registration, secure password hashing,
+authentication and session management.
 
 ## Disclaimer
 
